@@ -84,3 +84,23 @@ CREATE TABLE odds_history (
     fetched_at      TIMESTAMPTZ NOT NULL
 );
 CREATE INDEX odds_history_lookup_idx ON odds_history (market_id, bookmaker_id, outcome, fetched_at);
+
+-- Arb opportunities: one open row per market while an arb exists
+CREATE TABLE arb_opportunities (
+    id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    market_id    UUID NOT NULL REFERENCES markets(id) ON DELETE CASCADE,
+    legs         JSONB NOT NULL,
+    profit_pct   NUMERIC(8,4) NOT NULL CHECK (profit_pct > 0),
+    first_seen   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    last_seen    TIMESTAMPTZ NOT NULL DEFAULT now(),
+    notified_at  TIMESTAMPTZ,
+    ended_at     TIMESTAMPTZ       -- NULL means still open and valid
+);
+
+-- At most one open arb per market (this is what the detector's upsert targets)
+CREATE UNIQUE INDEX arb_open_per_market_idx
+    ON arb_opportunities (market_id) WHERE ended_at IS NULL;
+
+-- Tiny index for the bot's catch-up query: open arbs not yet announced
+CREATE INDEX arb_unnotified_idx
+    ON arb_opportunities (first_seen) WHERE notified_at IS NULL AND ended_at IS NULL;

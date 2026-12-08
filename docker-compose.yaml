@@ -1,5 +1,57 @@
 name: betbot
 
-include:
-  - backend/docker-compose.yaml
-  - frontend/docker-compose.yaml
+x-backend-env: &backend-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://${POSTGRES_USER:-betbot}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-betbot}
+
+x-backend: &backend
+  build: ./backend
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-betbot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-betbot}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    <<: *backend
+    command: ["node", "dist/main.js"]
+    environment: *backend-env
+
+  worker:
+    <<: *backend
+    command: ["node", "dist/worker.js"]
+    environment: *backend-env
+
+  bot:
+    <<: *backend
+    command: ["node", "dist/bot.js"]
+    environment:
+      <<: *backend-env
+      DISCORD_TOKEN: ${DISCORD_TOKEN:-}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
