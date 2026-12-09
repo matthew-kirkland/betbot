@@ -1,3 +1,6 @@
+import { Injectable } from "@nestjs/common";
+
+@Injectable()
 export class ArbitrageCalculator {
   hasArb_2bet(odds1: number, odds2: number): boolean {
     return ((1 / odds1) + (1 / odds2) < 1);
