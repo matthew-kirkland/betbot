@@ -8,14 +8,14 @@ export class SchedulerService implements OnModuleInit {
   private readonly running = new Set<string>();
 
   constructor(
-    private readonly scrape: ScraperService,
-    private readonly registry: SchedulerRegistry,
+    private readonly scraperService: ScraperService,
+    private readonly schedulerRegistry: SchedulerRegistry,
   ) {}
 
   onModuleInit() {
     // this.scrape.adapters.forEach((adapter, i) => {
     //   const handle = setInterval(() => void this.tick(adapter), adapter.intervalMs);
-    //   this.registry.addInterval(adapter.name, handle); // Nest clears it on shutdown
+    //   this.schedulerRegistry.addInterval(adapter.name, handle); // Nest clears it on shutdown
 
     //   // staggered first run so every bookmaker doesn't start at the same instant
     //   setTimeout(() => void this.tick(adapter), i * 10_000);
