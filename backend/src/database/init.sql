@@ -65,7 +65,7 @@ CREATE TABLE markets (
     UNIQUE (event_id, type)
 );
 
--- Current odds: the current best odds for an event
+-- Current odds: the latest price for each bookmaker for a market on a particular event
 CREATE TABLE current_odds (
     market_id       UUID NOT NULL REFERENCES markets(id) ON DELETE CASCADE,
     bookmaker_id    UUID NOT NULL REFERENCES bookmakers(id),

@@ -1,17 +1,27 @@
+interface twoWayMoneySplit {
+  money1: number,
+  money2: number,
+};
+
+interface threeWayMoneySplit {
+  money1: number,
+  money2: number,
+  money3: number,
+};
+
 function hasArb_2bet(odds1: number, odds2: number): boolean {
   return ((1 / odds1) + (1 / odds2) < 1);
 }
 
-function splitMoney_2bet(total: number, odds1: number, odds2: number) {
-  const lowerBound: number = total / odds1;
-  const upperBound: number = total - total / odds2;
-  const money1: number | null = findOptVal(lowerBound, upperBound);
+function splitMoney_2bet(total: number, odds1: number, odds2: number): twoWayMoneySplit | null {
+  const lowerBound = total / odds1;
+  const upperBound = total - total / odds2;
+  const money1 = findOptVal(lowerBound, upperBound);
   if (!money1) return null;
   
-  const money2: number = total - money1;
   return {
     money1: money1,
-    money2: money2,
+    money2: total - money1,
   };
 }
 
@@ -23,22 +33,21 @@ function hasArb_3bet(odds1: number, odds2: number, odds3: number): boolean {
   return ((1 / odds1) + (1 / odds2) + (1 / odds3) < 1);
 }
 
-function splitMoney_3bet(total: number, odds1: number, odds2: number, odds3: number) {
-  const lowerBound_1: number = total / odds1;
-  const upperBound_1: number = total - (total / odds2) - (total / odds3);
-  const money1: number | null = findOptVal(lowerBound_1, upperBound_1);
+function splitMoney_3bet(total: number, odds1: number, odds2: number, odds3: number): threeWayMoneySplit | null {
+  const lowerBound_1 = total / odds1;
+  const upperBound_1 = total - (total / odds2) - (total / odds3);
+  const money1 = findOptVal(lowerBound_1, upperBound_1);
   if (!money1) return null;
 
-  const lowerBound_2: number = total / odds2;
-  const upperBound_2: number = total - (total / odds3) - money1;
-  const money2: number | null = findOptVal(lowerBound_2, upperBound_2);
+  const lowerBound_2 = total / odds2;
+  const upperBound_2 = total - (total / odds3) - money1;
+  const money2 = findOptVal(lowerBound_2, upperBound_2);
   if (!money2) return null;
 
-  const money3: number = total - money1 - money2;
   return {
     money1: money1,
     money2: money2,
-    money3: money3,
+    money3: total - money1 - money2,
   };
 }
 
@@ -61,7 +70,7 @@ function expectedProfit_3bet(odds1: number, odds2: number, odds3: number): numbe
 function findOptVal(lowerBound: number, upperBound: number): number | null {
   if (lowerBound == upperBound) return lowerBound;
 
-  const average: number = (upperBound + lowerBound) / 2;
+  const average = (upperBound + lowerBound) / 2;
 
   /**
     * - If the upper and lower bound differ by at least 10, there must be a multiple of 10
@@ -72,12 +81,16 @@ function findOptVal(lowerBound: number, upperBound: number): number | null {
     *   them.
     * - Otherwise, the bet is too suspicious and null is returned.
    */
-  const factor: number | null = upperBound - lowerBound >= 10 ? 10 :
-                                (upperBound - lowerBound >= 5 ? 5 :
-                                (upperBound - lowerBound >= 1 ? 1 :
-                                null));
+  const gap = upperBound - lowerBound;
+  const factor = gap >= 10 ? 10 :
+                (gap >= 5 ? 5 :
+                (gap >= 1 ? 1 :
+                null));
   if (!factor) return null;
 
-  const closestMultiple: number = Math.round(average / factor) * factor;
-  return Math.min(Math.max(closestMultiple, Math.ceil(lowerBound / factor) * factor), Math.floor(upperBound / factor) * factor);
+  const closestMultiple = Math.round(average / factor) * factor;
+  return Math.min(
+    Math.max(closestMultiple, Math.ceil(lowerBound / factor) * factor),
+    Math.floor(upperBound / factor) * factor
+  );
 }

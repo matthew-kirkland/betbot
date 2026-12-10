@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from "@nestjs/common";
 import { SchedulerRegistry } from "@nestjs/schedule";
 import { ScraperService } from "../scraping/scraper.service.js";
+import { BookmakerAdapter } from "../scraping/types.js";
 
 @Injectable()
 export class SchedulerService implements OnModuleInit {
@@ -13,27 +14,27 @@ export class SchedulerService implements OnModuleInit {
   ) {}
 
   onModuleInit() {
-    // this.scrape.adapters.forEach((adapter, i) => {
-    //   const handle = setInterval(() => void this.tick(adapter), adapter.intervalMs);
-    //   this.schedulerRegistry.addInterval(adapter.name, handle); // Nest clears it on shutdown
+    this.scraperService.adapters.forEach((adapter, i) => {
+      const handle = setInterval(() => void this.tick(adapter), adapter.intervalMs);
+      this.schedulerRegistry.addInterval(adapter.name, handle);
 
-    //   // staggered first run so every bookmaker doesn't start at the same instant
-    //   setTimeout(() => void this.tick(adapter), i * 10_000);
-    // });
+      // staggered first run so every bookmaker doesn't start at the same instant
+      setTimeout(() => void this.tick(adapter), i * 10_000);
+    });
   }
 
-  // private async tick(adapter) {
-  //   if (this.running.has(adapter.name)) {
-  //     this.log.warn(`${adapter.name}: previous run still going, skipping`);
-  //     return;
-  //   }
-  //   this.running.add(adapter.name);
-  //   try {
-  //     await this.scrape.run(adapter);
-  //   } catch (err) {
-  //     this.log.error(`${adapter.name} failed`, (err as Error).stack);
-  //   } finally {
-  //     this.running.delete(adapter.name);
-  //   }
-  // }
+  private async tick(adapter: BookmakerAdapter) {
+    if (this.running.has(adapter.name)) {
+      this.log.warn(`${adapter.name}: previous run still going, skipping`);
+      return;
+    }
+    this.running.add(adapter.name);
+    try {
+      await this.scraperService.run(adapter);
+    } catch (err) {
+      this.log.error(`${adapter.name} failed`, (err as Error).stack);
+    } finally {
+      this.running.delete(adapter.name);
+    }
+  }
 }
