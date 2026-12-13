@@ -1,7 +1,7 @@
 export type Outcome = 'home' | 'draw' | 'away';
 
 export interface NormalizedEvent {
-  externalId: string;
+  externalId: number;
   sport: string;
   rawCompetition?: string;
   rawHomeName: string;

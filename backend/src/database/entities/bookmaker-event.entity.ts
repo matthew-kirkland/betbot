@@ -1,5 +1,4 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { Bookmaker } from './bookmaker.entity.js';
 import { SportEvent } from './sport-event.entity.js';
 
 @Entity('bookmaker_events')
@@ -9,10 +8,6 @@ export class BookmakerEvent {
 
   @PrimaryColumn({ type: 'text', name: 'external_id' })
   externalId: string;
-
-  @ManyToOne(() => Bookmaker, { nullable: false })
-  @JoinColumn({ name: 'bookmaker_id' })
-  bookmaker: Bookmaker;
 
   // NULL = not yet matched to a canonical event
   @Column({ type: 'uuid', name: 'event_id', nullable: true })

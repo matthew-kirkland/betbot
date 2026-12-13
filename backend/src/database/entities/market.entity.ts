@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { SportEvent } from './sport-event.entity.js';
 
-export type MarketType = 'h2h';
+export type MarketType = 'h2h' | '1x2';
 
 @Entity('markets')
 export class Market {

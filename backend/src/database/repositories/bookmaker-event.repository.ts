@@ -10,11 +10,11 @@ export class BookmakerEventRepository extends Repository<BookmakerEvent> {
     super(BookmakerEvent, dataSource.createEntityManager());
   }
 
-  async upsertListing(bookmakerId: string, event: NormalizedEvent) {
+  async upsertListing(bookmakerId: string, event: NormalizedEvent): Promise<BookmakerEvent> {
     await this.upsert(
       {
         bookmakerId,
-        externalId: event.externalId,
+        externalId: String(event.externalId),
         rawHomeName: event.rawHomeName,
         rawAwayName: event.rawAwayName,
         rawCompetition: event.rawCompetition ?? null,
@@ -23,6 +23,7 @@ export class BookmakerEventRepository extends Repository<BookmakerEvent> {
       },
       ['bookmakerId', 'externalId'],
     );
+    return this.findOneByOrFail({ bookmakerId, externalId: String(event.externalId) });
   }
 
   findUnmatched() {

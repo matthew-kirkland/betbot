@@ -61,7 +61,7 @@ CREATE INDEX bookmaker_events_start_time_idx ON bookmaker_events (start_time);
 CREATE TABLE markets (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id        UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-    type            TEXT NOT NULL CHECK (type IN ('h2h')),
+    type            TEXT NOT NULL CHECK (type IN ('h2h', '1x2')),
     UNIQUE (event_id, type)
 );
 
