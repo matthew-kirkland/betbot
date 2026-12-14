@@ -13,7 +13,7 @@ export function buildArbEmbed(arb: ArbOpportunity): EmbedBuilder {
   return new EmbedBuilder()
     .setTitle(`${event.homeTeam.name} v ${event.awayTeam.name}`)
     .setDescription(`${event.competition.name} · starts <t:${startTime}:R>`)
-    .setColor(0x2ecc71)
+    .setColor(0xa6e3a1)
     .addFields(
       arb.legs.map((l) => ({
         name: `${LABEL[l.outcome]} @ ${l.price.toFixed(2)}`,
