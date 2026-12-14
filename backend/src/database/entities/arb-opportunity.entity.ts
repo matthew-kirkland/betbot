@@ -9,7 +9,7 @@ export interface ArbLeg {
   bookmakerId: string;
   bookmaker: string;
   price: number;
-  stakePct: number;
+  stake: number;
   url: string | null;
   fetchedAt: string;
 }

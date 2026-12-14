@@ -5,9 +5,10 @@ import { ArbitrageModule } from "../arbitrage/arbitrage.module.js";
 import { BOOKMAKER_ADAPTERS, BookmakerAdapter } from "./types.js";
 import { MatchingService } from "./matching.service.js";
 import { KambiAdapter } from "./adapters/kambi-adapter.js";
+import { DatabaseModule } from "../database/database.module.js";
 
 @Module({
-  imports: [ArbitrageModule],
+  imports: [ArbitrageModule, DatabaseModule],
   providers: [
     HttpClient,
     MatchingService,

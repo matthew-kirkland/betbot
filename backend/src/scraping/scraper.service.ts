@@ -3,11 +3,12 @@ import { BOOKMAKER_ADAPTERS, BookmakerAdapter, NormalizedEvent, Outcome } from "
 import { MatchingService } from "./matching.service.js";
 import { ArbDetectorService } from "../arbitrage/arb-detector.service.js";
 import { BookmakerEventRepository } from "../database/repositories/bookmaker-event.repository.js";
-import { DataSource, Repository } from "typeorm/browser";
+import { DataSource, Repository } from "typeorm";
 import { Bookmaker } from "../database/entities/bookmaker.entity.js";
 import { Market, MarketType } from "../database/entities/market.entity.js";
 import { CurrentOdds } from "../database/entities/current-odds.entity.js";
 import { OddsHistory } from "../database/entities/odds-history.entity.js";
+import { InjectRepository } from "@nestjs/typeorm";
 
 const OUTCOMES: Outcome[] = ['home', 'draw', 'away'];
 
@@ -20,7 +21,7 @@ export class ScraperService {
     private readonly arbDetectorService: ArbDetectorService,
     @Inject(BOOKMAKER_ADAPTERS) readonly adapters: BookmakerAdapter[],
     private readonly events: BookmakerEventRepository,
-    private readonly bookmakerRepository: Repository<Bookmaker>,
+    @InjectRepository(Bookmaker) private readonly bookmakerRepository: Repository<Bookmaker>,
     private readonly dataSource: DataSource,
   ) {}
 
@@ -40,7 +41,7 @@ export class ScraperService {
 
     for (const e of events) {
       try {
-        const listing = await this.events.upsertListing(adapter.name, e);
+        const listing = await this.events.upsertListing(bookmaker.id, e);
         const eventId = listing.eventId ?? await this.matchingService.resolveEvent(bookmaker.id, e);
         if (!eventId) { unmatched++; continue; }
         marketIds.add(await this.writeOdds(eventId, bookmaker.id, e));
@@ -53,8 +54,8 @@ export class ScraperService {
     await this.arbDetectorService.scanForArbitrage([...marketIds]);
 
     this.log.log(
-      `${adapter.name}: ${events.length} fetched, ${unmatched} unmatched, ` +
-      `${marketIds.size} markets updated in ${Date.now() - started}ms`,
+      `${adapter.name}: ${events.length} fetched, ${unmatched} unmatched, ${failed} failed ` +
+      `${marketIds.size} markets updated in ${Date.now() - started}ms`
     );
   }
 
