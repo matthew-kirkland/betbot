@@ -11,7 +11,7 @@ const STAKE_TOTAL = 200;
 const MAX_ODDS_AGE_SECONDS = 6000;  // ignore prices older than this
 const CLOSE_AFTER_SECONDS = 9000;   // an open arb not re-confirmed for this long gets closed
 
-const REQUIRED: Record<MarketType, Outcome[]> = {
+const REQUIRED_LEGS: Record<MarketType, Outcome[]> = {
   'h2h': ['home', 'away'],
   '1x2': ['home', 'draw', 'away'],
 };
@@ -57,59 +57,60 @@ export class ArbDetectorService {
     const found = await this.findArb(market);
     const open = await this.arbs.findOneBy({ marketId: market.id, endedAt: IsNull() });
 
-    if (!found) {                                   // no arb now
-      if (open) await this.arbs.update(open.id, { endedAt: new Date() });
+    if (!found) {
+      if (open) await this.arbs.update(open.id, { endedAt: new Date() }); // arbitrage used to exist on this market, but not anymore
       return;
     }
-    if (open) {                                     // still there: refresh, no new alert
-      await this.arbs.update(open.id, { legs: found.legs, profitPct: found.profitPct, lastSeen: new Date() });
+    if (open) {
+      await this.arbs.update(open.id, { legs: found.legs, profitPct: found.profitPct, lastSeen: new Date() }); // arbitrage has been found again for the same market
       return;
     }
-    try {                                           // brand new arb
-      const row = await this.arbs.save(this.arbs.create({ marketId: market.id, ...found }));
+    try {
+      const row = await this.arbs.save(this.arbs.create({ marketId: market.id, ...found })); // new arbitrage opportunity
       await this.dataSource.query('SELECT pg_notify($1, $2)', ['arb_found', row.id]);
     } catch (err) {
-      if (!isUniqueViolation(err)) throw err;       // another scan opened it a moment ago
+      if (!isUniqueViolation(err)) throw err;
     }
   }
 
   private async findArb(market: Market): Promise<{ legs: ArbLeg[]; profitPct: number } | null> {
-    const need = REQUIRED[market.type];
-    const best = await this.bestPrices(market.id);
-    if (!need.every((o) => best[o])) return null;                   // a side has no fresh price
-    const picks = need.map((o) => best[o]!);
-    if (new Set(picks.map((p) => p.bookmakerId)).size < 2) return null; // one bookmaker alone is likely a parse error
+    const oddsNeeded = REQUIRED_LEGS[market.type];
+    const bestOdds = await this.findBestOdds(market.id);
+    if (!oddsNeeded.every((o) => bestOdds[o])) return null;
+    const orderedOdds = oddsNeeded.map((o) => bestOdds[o]!);
+    if (new Set(orderedOdds.map((p) => p.bookmakerId)).size < 2) return null; // all best odds coming from one bookmaker is likely an error
 
-    const [a, b, c] = picks.map((p) => p.price);
-    const three = c !== undefined;
+    const [a, b, c] = orderedOdds.map((p) => p.price);
+    const threeWayEvent = c !== undefined;
 
-    // your calculator does the maths
-    if (!(three ? this.calc.hasArb_3bet(a, b, c) : this.calc.hasArb_2bet(a, b))) return null;
-    const profit = three ? this.calc.expectedProfit_3bet(a, b, c) : this.calc.expectedProfit_2bet(a, b);
-    const split = three
+    if (!(threeWayEvent ? this.calc.hasArb_3bet(a, b, c) : this.calc.hasArb_2bet(a, b))) return null;
+    const expectedProfit = threeWayEvent ? this.calc.expectedProfit_3bet(a, b, c) : this.calc.expectedProfit_2bet(a, b);
+    const stakeSplit = threeWayEvent
       ? this.calc.splitMoney_3bet(STAKE_TOTAL, a, b, c)
       : this.calc.splitMoney_2bet(STAKE_TOTAL, a, b);
-    if (!split) return null;                  // margin too thin to stake "naturally": treat as not actionable
-    const stakes = Object.values(split);      // [money1, money2, (money3)], in the same order as `need`
+    if (!stakeSplit) return null;
+    const stake = Object.values(stakeSplit);
 
     const legs: ArbLeg[] = [];
-    for (const [i, p] of picks.entries()) {
-      const listing = await this.listings.findOneBy({ eventId: market.eventId, bookmakerId: p.bookmakerId });
+    for (const [i, p] of orderedOdds.entries()) {
+      const listing = await this.listings.findOneBy({
+        eventId: market.eventId, bookmakerId: p.bookmakerId
+      });
       legs.push({
-        outcome: need[i],
+        outcome: oddsNeeded[i],
         bookmakerId: p.bookmakerId,
         bookmaker: p.bookmaker,
         price: p.price,
-        stake: stakes[i],
-        url: listing?.url ?? null,            // the one place the listing's url is looked up
+        stake: stake[i],
+        url: listing?.url ?? null,
         fetchedAt: p.fetchedAt.toISOString(),
       });
     }
-    return { legs, profitPct: (profit / (1 - profit)) * 100 };
+    return { legs, profitPct: (expectedProfit / (1 - expectedProfit)) * 100 };
   }
 
   /** Highest price per outcome among prices fresher than MAX_ODDS_AGE_SECONDS. */
-  private async bestPrices(marketId: string) {
+  private async findBestOdds(marketId: string) {
     const rows: Array<Omit<BestPrice, 'price'> & { price: string }> = await this.dataSource.query(
       `SELECT DISTINCT ON (co.outcome)
               co.outcome, co.price, co.bookmaker_id AS "bookmakerId",
