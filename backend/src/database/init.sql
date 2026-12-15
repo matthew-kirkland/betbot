@@ -45,8 +45,8 @@ CREATE TABLE events (
 
 -- Bookmaker events: contains references to an event for particular bookmakers
 CREATE TABLE bookmaker_events (
-    bookmaker_id    UUID NOT NULL REFERENCES bookmakers(id),
-    external_id     TEXT NOT NULL,
+    bookmaker_id    UUID PRIMARY KEY NOT NULL REFERENCES bookmakers(id),
+    external_id     TEXT PRIMARY KEY NOT NULL,
     event_id        UUID REFERENCES events(id) ON DELETE CASCADE,
     raw_home_name   TEXT NOT NULL,
     raw_away_name   TEXT NOT NULL,
@@ -104,3 +104,10 @@ CREATE UNIQUE INDEX arb_open_per_market_idx
 -- Tiny index for the bot's catch-up query: open arbs not yet announced
 CREATE INDEX arb_unnotified_idx
     ON arb_opportunities (first_seen) WHERE notified_at IS NULL AND ended_at IS NULL;
+
+-- Seed database with bookmakers (add here as new adapters are made)
+INSERT INTO bookmakers (name, base_url) VALUES
+  ('Unibet EU', 'https://www.unibet.com'),
+  ('Unibet AU', 'https://www.unibet.com.au'),
+  ('TABtouch', 'https://www.tabtouch.mobi')
+ON CONFLICT (name) DO NOTHING;  

@@ -86,8 +86,9 @@ export class KambiAdapter implements BookmakerAdapter {
           const offersList = await this.http.get<KambiBetOffersList>(
             `${this.config.apiBase}/betoffer/event/${event.event.id}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1&includeParticipants=true`
           );
-          const h2hOffer = this.parseEvent(offersList, event, sport);
-          if (h2hOffer) out.push(h2hOffer);
+          const offer = this.parseEvent(offersList, event, sport);
+          if (offer) out.push(offer);
+          this.log.debug(`Pushed odds for event ${event.event.id} in ${sport}`);
         } catch (e) {
           this.log.warn(`${this.name}: event ${event.event.id} failed: ${(e as Error).message}`);
         }
