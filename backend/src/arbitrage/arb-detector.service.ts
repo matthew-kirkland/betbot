@@ -10,6 +10,7 @@ import { DataSource, In, IsNull, QueryFailedError, Repository } from "typeorm";
 const STAKE_TOTAL = 200;
 const MAX_ODDS_AGE_SECONDS = 6000;  // ignore prices older than this
 const CLOSE_AFTER_SECONDS = 9000;   // an open arb not re-confirmed for this long gets closed
+const MIN_ROI = 0.005;              // ignore any arbitrage below this return (as a decimal)
 
 const REQUIRED_LEGS: Record<MarketType, Outcome[]> = {
   'h2h': ['home', 'away'],
@@ -80,33 +81,25 @@ export class ArbDetectorService {
     const orderedOdds = oddsNeeded.map((o) => bestOdds[o]!);
     if (new Set(orderedOdds.map((p) => p.bookmakerId)).size < 2) return null; // all best odds coming from one bookmaker is likely an error
 
-    const [a, b, c] = orderedOdds.map((p) => p.price);
-    const threeWayEvent = c !== undefined;
-
-    if (!(threeWayEvent ? this.calc.hasArb_3bet(a, b, c) : this.calc.hasArb_2bet(a, b))) return null;
-    const expectedProfit = threeWayEvent ? this.calc.expectedProfit_3bet(a, b, c) : this.calc.expectedProfit_2bet(a, b);
-    const stakeSplit = threeWayEvent
-      ? this.calc.splitMoney_3bet(STAKE_TOTAL, a, b, c)
-      : this.calc.splitMoney_2bet(STAKE_TOTAL, a, b);
-    if (!stakeSplit) return null;
-    const stake = Object.values(stakeSplit);
+    const plan = this.calc.splitStakes(STAKE_TOTAL, orderedOdds.map((p) => p.price));
+    if (!plan || plan.roi < MIN_ROI) return null;
 
     const legs: ArbLeg[] = [];
     for (const [i, p] of orderedOdds.entries()) {
       const listing = await this.listings.findOneBy({
-        eventId: market.eventId, bookmakerId: p.bookmakerId
+        eventId: market.eventId, bookmakerId: p.bookmakerId,
       });
       legs.push({
         outcome: oddsNeeded[i],
         bookmakerId: p.bookmakerId,
         bookmaker: p.bookmaker,
         price: p.price,
-        stake: stake[i],
+        stake: plan.stakes[i],
         url: listing?.url ?? null,
         fetchedAt: p.fetchedAt.toISOString(),
       });
     }
-    return { legs, profitPct: (expectedProfit / (1 - expectedProfit)) * 100 };
+    return { legs, profitPct: plan.roi * 100 };
   }
 
   /** Highest price per outcome among prices fresher than MAX_ODDS_AGE_SECONDS. */
