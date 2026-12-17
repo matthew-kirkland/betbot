@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-import { ScrapingModule } from "./scraping/scraper.module.js";
+import { ScraperModule } from "./scraping/scraper.module.js";
 import { NestFactory } from "@nestjs/core";
 import { ScraperService } from "./scraping/scraper.service.js";
 import { DatabaseModule } from "./database/database.module.js";
@@ -12,7 +12,7 @@ import { logLevels } from "./utils/logging.js";
       isGlobal: true,
       envFilePath: '.env',
     }),
-    ScrapingModule,
+    ScraperModule,
     DatabaseModule,
   ],
 })

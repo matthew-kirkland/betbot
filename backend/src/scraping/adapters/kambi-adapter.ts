@@ -76,6 +76,7 @@ export class KambiAdapter implements BookmakerAdapter {
   async fetch(): Promise<NormalizedEvent[]> {
     const out: NormalizedEvent[] = [];
     for (const sport of this.config.sports) {
+      this.log.log(`Now finding events for ${sport}`);
       const listing = await this.http.get<KambiSportsList>(
         `${this.config.apiBase}/listView/${sport}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1`
       );
@@ -86,25 +87,35 @@ export class KambiAdapter implements BookmakerAdapter {
           const offersList = await this.http.get<KambiBetOffersList>(
             `${this.config.apiBase}/betoffer/event/${event.event.id}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1&includeParticipants=true`
           );
-          const offer = this.parseEvent(offersList, event, sport);
-          if (offer) out.push(offer);
-          this.log.debug(`Pushed odds for event ${event.event.id} in ${sport}`);
+          const offer = this.parseEventOffers(offersList, event, sport);
+          if (offer) {
+            out.push(offer);
+            this.log.debug(`Pushed odds for event ${event.event.id} in ${sport}`);
+          }
         } catch (e) {
           this.log.warn(`${this.name}: event ${event.event.id} failed: ${(e as Error).message}`);
         }
       }
+      this.log.debug(`A total of ${out.length} events so far`);
     }
+    this.log.log(`${out.length} total events found for ${this.name}`);
     return out;
   }
 
-  parseEvent(offersList: KambiBetOffersList, event: KambiEvent, sport: string): NormalizedEvent | null {
+  parseEventOffers(offersList: KambiBetOffersList, event: KambiEvent, sport: string): NormalizedEvent | null {
     const offer = offersList.betOffers.find(o => o.betOfferType.englishName === 'Match');
-    if (!offer) return null;
+    if (!offer) {
+      this.log.debug(`No h2h or 1x2 offer found for event ${event.event.id} for ${this.name}`);
+      return null;
+    }
 
     const prices: NormalizedEvent['prices'] = {};
     for (const outcome of offer.outcomes) {
       const key = OUTCOME_BY_TYPE[outcome.type];
-      if (!key || outcome.status !== 'OPEN' || !outcome.odds) continue;
+      if (!key || outcome.status !== 'OPEN' || !outcome.odds) {
+        this.log.verbose(`No price found for ${outcome} outcome on ${event.event.id} for ${this.name}`);
+        continue;
+      }
       prices[key] = outcome.odds / 1000;
     }
 

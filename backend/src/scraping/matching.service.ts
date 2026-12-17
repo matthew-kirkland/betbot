@@ -28,13 +28,14 @@ export class MatchingService {
   ) {}
 
   async resolveEvent(bookmakerId: string, e: NormalizedEvent): Promise<string | null> {
+    this.log.debug(`Trying to match an event in ${e.sport} - external ID is ${e.externalId} at ${e.url}`)
     const home = await this.teamIdFromAlias(bookmakerId, e.rawHomeName);
     const away = await this.teamIdFromAlias(bookmakerId, e.rawAwayName);
 
     // Both teams are known for this bookmaker
     if (home && away) {
-      const existing = await this.findEvent(home, away, e.startTime);
-      const eventId = existing?.id ?? (await this.createEvent(bookmakerId, e, home, away));
+      const existingEvent = await this.findEvent(home, away, e.startTime);
+      const eventId = existingEvent?.id ?? (await this.createEvent(bookmakerId, e, home, away)).id;
       await this.link(bookmakerId, e.externalId, eventId);
       return eventId;
     }
@@ -43,17 +44,24 @@ export class MatchingService {
     const candidates = await this.findPotentialCandidates(e, home, away);
 
     if (candidates.length === 1 && candidates[0].score >= CONFIDENCE_THRESHOLD) {
+      this.log.debug(`Matching event found: event ID is ${candidates[0].event.id}`)
       await this.saveAliases(bookmakerId, e, candidates[0].event);
       await this.link(bookmakerId, e.externalId, candidates[0].event.id);
       return candidates[0].event.id;
     }
 
-    if (candidates.length > 0) return null; // unsure: leave unlinked to deal with later
+    if (candidates.length > 0) {
+      // unsure: leave unlinked to deal with later
+      this.log.debug(`Too many candidate events, cannot find a certain match`);
+      return null;
+    }
 
     // No match: new event should be created
-    const eventId = await this.createEvent(bookmakerId, e, home, away);
-    await this.link(bookmakerId, e.externalId, eventId);
-    return eventId;
+    this.log.debug(`Completely new event, creating a new canonical event record`);
+    const newEvent = await this.createEvent(bookmakerId, e, home, away);
+    await this.saveAliases(bookmakerId, e, newEvent);
+    await this.link(bookmakerId, e.externalId, newEvent.id);
+    return newEvent.id;
   }
 
   // Searches known aliases for a particular bookmaker
@@ -132,9 +140,7 @@ export class MatchingService {
       ])
       .orIgnore()
       .execute();
-    this.log.log(
-      `fuzzy match: "${e.rawHomeName} v ${e.rawAwayName}" -> "${event.homeTeam.name} v ${event.awayTeam.name}"`,
-    );
+    this.log.debug(`fuzzy match: "${e.rawHomeName} v ${e.rawAwayName}" -> "${event.homeTeam.name} v ${event.awayTeam.name}"`,);
   }
 
   private async createEvent(
@@ -142,7 +148,7 @@ export class MatchingService {
     e: NormalizedEvent,
     home: string | null,
     away: string | null,
-  ): Promise<string> {
+  ): Promise<SportEvent> {
     return this.dataSource.transaction(async (manager) => {
       await manager.query('SELECT pg_advisory_xact_lock($1)', [EVENT_CREATE_LOCK]);
 
@@ -150,7 +156,7 @@ export class MatchingService {
       const awayId = away ?? (await this.ensureTeam(manager, bookmakerId, e.rawAwayName));
 
       const existing = await this.findEvent(homeId, awayId, e.startTime, manager.getRepository(SportEvent));
-      if (existing) return existing.id;
+      if (existing) return existing;
 
       const sports = manager.getRepository(Sport);
       const sport = (await sports.findOneBy({ name: e.sport })) ?? (await sports.save({ name: e.sport }));
@@ -161,13 +167,12 @@ export class MatchingService {
         (await competitions.findOneBy({ sportId: sport.id, name: competitionName })) ??
         (await competitions.save({ sportId: sport.id, name: competitionName }));
 
-      const event = await manager.getRepository(SportEvent).save({
+      return await manager.getRepository(SportEvent).save({
         competitionId: competition.id,
         homeTeamId: homeId,
         awayTeamId: awayId,
         startTime: e.startTime,
       });
-      return event.id;
     });
   }
 

@@ -42,6 +42,7 @@ export class ScraperService {
     for (const e of events) {
       try {
         const listing = await this.events.upsertListing(bookmaker.id, e);
+        this.log.debug(`${listing.eventId ? `Event ${e.url} already exists, skipping event matching process` : `No match found for event ${e.url}`}`);
         const eventId = listing.eventId ?? await this.matchingService.resolveEvent(bookmaker.id, e);
         if (!eventId) { unmatched++; continue; }
         marketIds.add(await this.writeOdds(eventId, bookmaker.id, e));

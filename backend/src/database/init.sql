@@ -42,17 +42,19 @@ CREATE TABLE events (
     start_time      TIMESTAMPTZ NOT NULL,
     UNIQUE (home_team_id, away_team_id, start_time)
 );
+CREATE INDEX events_start_time_idx ON events (start_time);
 
 -- Bookmaker events: contains references to an event for particular bookmakers
 CREATE TABLE bookmaker_events (
-    bookmaker_id    UUID PRIMARY KEY NOT NULL REFERENCES bookmakers(id),
-    external_id     TEXT PRIMARY KEY NOT NULL,
+    bookmaker_id    UUID NOT NULL REFERENCES bookmakers(id),
+    external_id     TEXT NOT NULL,
     event_id        UUID REFERENCES events(id) ON DELETE CASCADE,
     raw_home_name   TEXT NOT NULL,
     raw_away_name   TEXT NOT NULL,
     raw_competition TEXT,
     url             TEXT,
-    start_time      TIMESTAMPTZ NOT NULL
+    start_time      TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (bookmaker_id, external_id)
 );
 CREATE INDEX bookmaker_events_event_idx ON bookmaker_events (event_id);
 CREATE INDEX bookmaker_events_start_time_idx ON bookmaker_events (start_time);
@@ -96,18 +98,12 @@ CREATE TABLE arb_opportunities (
     notified_at  TIMESTAMPTZ,
     ended_at     TIMESTAMPTZ       -- NULL means still open and valid
 );
-
--- At most one open arb per market (this is what the detector's upsert targets)
-CREATE UNIQUE INDEX arb_open_per_market_idx
-    ON arb_opportunities (market_id) WHERE ended_at IS NULL;
-
--- Tiny index for the bot's catch-up query: open arbs not yet announced
-CREATE INDEX arb_unnotified_idx
-    ON arb_opportunities (first_seen) WHERE notified_at IS NULL AND ended_at IS NULL;
+CREATE UNIQUE INDEX arb_open_per_market_idx ON arb_opportunities (market_id) WHERE ended_at IS NULL;
+CREATE INDEX arb_unnotified_idx ON arb_opportunities (first_seen) WHERE notified_at IS NULL AND ended_at IS NULL;
 
 -- Seed database with bookmakers (add here as new adapters are made)
 INSERT INTO bookmakers (name, base_url) VALUES
   ('Unibet EU', 'https://www.unibet.com'),
   ('Unibet AU', 'https://www.unibet.com.au'),
   ('TABtouch', 'https://www.tabtouch.mobi')
-ON CONFLICT (name) DO NOTHING;  
+ON CONFLICT (name) DO NOTHING;

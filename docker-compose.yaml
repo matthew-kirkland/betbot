@@ -44,6 +44,10 @@ services:
     environment:
       <<: *backend-env
       DISCORD_TOKEN: ${DISCORD_TOKEN:-}
+      DISCORD_APP_ID: ${DISCORD_APP_ID:-}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      DISCORD_CHANNEL_ID: ${DISCORD_CHANNEL_ID:-}
+      DISCORD_ARB_ROLE_ID: ${DISCORD_ARB_ROLE_ID:-}
 
   frontend:
     build: ./frontend

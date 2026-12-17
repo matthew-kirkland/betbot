@@ -30,6 +30,7 @@ export class SchedulerService implements OnModuleInit {
     }
     this.running.add(adapter.name);
     try {
+      this.log.log(`Now running ${adapter.name}`);
       await this.scraperService.run(adapter);
     } catch (e) {
       this.log.error(`${adapter.name} failed`, (e as Error).stack);
