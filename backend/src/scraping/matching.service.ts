@@ -140,7 +140,7 @@ export class MatchingService {
       ])
       .orIgnore()
       .execute();
-    this.log.debug(`fuzzy match: "${e.rawHomeName} v ${e.rawAwayName}" -> "${event.homeTeam.name} v ${event.awayTeam.name}"`,);
+    this.log.debug(`fuzzy match: "${e.rawHomeName} v ${e.rawAwayName}" -> "event ${event.id}"`,);
   }
 
   private async createEvent(

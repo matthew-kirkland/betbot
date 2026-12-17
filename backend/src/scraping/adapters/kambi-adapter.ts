@@ -76,27 +76,31 @@ export class KambiAdapter implements BookmakerAdapter {
   async fetch(): Promise<NormalizedEvent[]> {
     const out: NormalizedEvent[] = [];
     for (const sport of this.config.sports) {
-      this.log.log(`Now finding events for ${sport}`);
-      const listing = await this.http.get<KambiSportsList>(
-        `${this.config.apiBase}/listView/${sport}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1`
-      );
-      for (const event of listing.events) {
-        if (event.event.state === 'STARTED') continue;
-
-        try {
-          const offersList = await this.http.get<KambiBetOffersList>(
-            `${this.config.apiBase}/betoffer/event/${event.event.id}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1&includeParticipants=true`
-          );
-          const offer = this.parseEventOffers(offersList, event, sport);
-          if (offer) {
-            out.push(offer);
-            this.log.debug(`Pushed odds for event ${event.event.id} in ${sport}`);
+      try {
+        this.log.log(`${this.name} finding events for ${sport}`);
+        const listing = await this.http.get<KambiSportsList>(
+          `${this.config.apiBase}/listView/${sport}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1`
+        );
+        for (const event of listing!.events) {
+          if (event.event.state === 'STARTED') continue;
+  
+          try {
+            const offersList = await this.http.get<KambiBetOffersList>(
+              `${this.config.apiBase}/betoffer/event/${event.event.id}.json?lang=en_US&market=ZZ&client_id=2&channel_id=1&includeParticipants=true`
+            );
+            const offer = this.parseEventOffers(offersList!, event, sport);
+            if (offer) {
+              out.push(offer);
+              this.log.debug(`Pushed odds for event ${event.event.id} in ${sport}`);
+            }
+          } catch (e) {
+            this.log.warn(`${this.name}: event ${event.event.id} failed: ${(e as Error).message}`);
           }
-        } catch (e) {
-          this.log.warn(`${this.name}: event ${event.event.id} failed: ${(e as Error).message}`);
         }
+        this.log.debug(`A total of ${out.length} events so far`);
+      } catch (e) {
+        this.log.warn(`${this.config.name}: ${sport} failed: ${(e as Error).message}`);
       }
-      this.log.debug(`A total of ${out.length} events so far`);
     }
     this.log.log(`${out.length} total events found for ${this.name}`);
     return out;
