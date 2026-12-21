@@ -55,7 +55,7 @@ export class ScraperService {
     await this.arbDetectorService.scanForArbitrage([...marketIds]);
 
     this.log.log(
-      `${adapter.name}: ${events.length} fetched, ${unmatched} unmatched, ${failed} failed ` +
+      `${adapter.name}: ${events.length} fetched, ${unmatched} unmatched, ${failed} failed, ` +
       `${marketIds.size} markets updated in ${Date.now() - started}ms`
     );
   }
