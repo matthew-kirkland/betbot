@@ -1,0 +1,368 @@
+[
+  {
+    "sport": "american_football",
+    "sampled": 25,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -5000,
+        "odds": "1.24 / 4.10",
+        "events": 25
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "afl",
+    "sampled": 18,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Head to Head",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 0,
+        "odds": "1.85 / 1.95",
+        "events": 18
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "basketball",
+    "sampled": 25,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -1000,
+        "odds": "2.55 / 1.52",
+        "events": 24
+      }
+    ],
+    "uncovered": [
+      {
+        "eventId": 17264590,
+        "eventName": "Unifacisa v Pato Basquete",
+        "marketNames": [
+          "Match Betting"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "boxing",
+    "sampled": 14,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "Boxing Match Betting",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": -1000,
+        "odds": "1.45 / 14.00 / 3.15",
+        "events": 14
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "cricket",
+    "sampled": 7,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 10,
+        "odds": "1.88 / 1.92",
+        "events": 5
+      },
+      {
+        "marketSort": "MR",
+        "name": "Match Odds",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": 1,
+        "odds": "2.25 / 3.15 / 3.25",
+        "events": 2
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "darts",
+    "sampled": 16,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -100,
+        "odds": "3.60 / 1.28",
+        "events": 16
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "e_basketball",
+    "sampled": 8,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -5,
+        "odds": "2.60 / 1.40",
+        "events": 6
+      }
+    ],
+    "uncovered": [
+      {
+        "eventId": 17280180,
+        "eventName": "BOS Celtics (MYTH) At LA Lakers (SILVER)",
+        "marketNames": [
+          "Match Betting",
+          "Total Points",
+          "E-Basketball Match Multis",
+          "1st Half Match Betting (3-Way)",
+          "1st Half Moneyline",
+          "1st Half Total Points",
+          "1st Quarter Match Betting (3 way)",
+          "1st Quarter Moneyline"
+        ]
+      },
+      {
+        "eventId": 17280159,
+        "eventName": "ORL Magic (CASCADE) At DAL Mavericks (GENERAL)",
+        "marketNames": [
+          "Match Betting",
+          "Total Points",
+          "E-Basketball Match Multis",
+          "1st Half Match Betting (3-Way)",
+          "1st Half Moneyline",
+          "1st Half Total Points",
+          "1st Quarter Match Betting (3 way)",
+          "1st Quarter Moneyline"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "e_soccer",
+    "sampled": 24,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "Match Betting 3-Way",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": -1,
+        "odds": "2.40 / 3.25 / 2.40",
+        "events": 23
+      }
+    ],
+    "uncovered": [
+      {
+        "eventId": 17280069,
+        "eventName": "Arsenal (GLORY) v Chelsea (ORACLE)",
+        "marketNames": [
+          "Match Betting 3-Way",
+          "Correct Score",
+          "Total Goals",
+          "Team to Score 1st Goal",
+          "Draw No Bet",
+          "Both Teams to Score",
+          "Double Chance",
+          "Winner and Both Teams to Score",
+          "Half-time/Full-time",
+          "1st Half Draw No Bet",
+          "1st Half Double Chance",
+          "Arsenal (GLORY) Clean Sheet",
+          "Chelsea (ORACLE) Clean Sheet",
+          "1st Half Arsenal (GLORY) Clean Sheet",
+          "1st Half Chelsea (ORACLE) Clean Sheet",
+          "Odd or Even Total Goals",
+          "1st Half Odd or Even Total Goals",
+          "1st Half Winning Margin",
+          "1st Half Correct Score",
+          "Exact Goals",
+          "Arsenal (GLORY) Exact Goals",
+          "Chelsea (ORACLE) Exact Goals",
+          "Winning Margin"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "e_sports",
+    "sampled": 12,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "Match Betting 3-Way",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": 10,
+        "odds": "1.94 / 5.00 / 2.40",
+        "events": 12
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "ice_hockey",
+    "sampled": 25,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "3-Way Match Betting",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": 1,
+        "odds": "2.08 / 4.10 / 2.65",
+        "events": 23
+      },
+      {
+        "marketSort": "HH",
+        "name": "Moneyline",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -1000,
+        "odds": "2.01 / 1.80",
+        "events": 2
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "rugby_league",
+    "sampled": 25,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Head to Head",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 5,
+        "odds": "1.61 / 2.32",
+        "events": 18
+      },
+      {
+        "marketSort": "MR",
+        "name": "Match Betting",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": 1,
+        "odds": "1.85 / 15.00 / 2.02",
+        "events": 7
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "rugby_union",
+    "sampled": 21,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "Match Betting",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": -1000,
+        "odds": "1.54 / 18.00 / 2.65",
+        "events": 21
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "soccer",
+    "sampled": 36,
+    "markets": [
+      {
+        "marketSort": "MR",
+        "name": "Win-Draw-Win",
+        "shape": "3way",
+        "sided": true,
+        "displayOrder": -100,
+        "odds": "2.20 / 3.40 / 3.35",
+        "events": 36
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "table_tennis",
+    "sampled": 4,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 186,
+        "odds": "1.80 / 1.86",
+        "events": 4
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "tennis",
+    "sampled": 18,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 1,
+        "odds": "1.51 / 2.45",
+        "events": 18
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "ufc",
+    "sampled": 5,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": -10,
+        "odds": "2.25 / 1.61",
+        "events": 5
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "volleyball",
+    "sampled": 7,
+    "markets": [
+      {
+        "marketSort": "HH",
+        "name": "Match Betting",
+        "shape": "2way",
+        "sided": true,
+        "displayOrder": 10,
+        "odds": "2.40 / 1.53",
+        "events": 7
+      }
+    ],
+    "uncovered": []
+  }
+]

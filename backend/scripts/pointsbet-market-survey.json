@@ -1,0 +1,696 @@
+[
+  {
+    "sport": "american-football",
+    "sampled": 43,
+    "markets": [
+      {
+        "eventClassId": 570,
+        "eventClass": "Win Match Including Overtime",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "2.08 / 1.75",
+        "events": 27
+      },
+      {
+        "eventClassId": 18005,
+        "eventClass": "Moneyline",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 0,
+        "odds": "3.80 / 1.29",
+        "events": 16
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "aussie-rules",
+    "sampled": 10,
+    "markets": [
+      {
+        "eventClassId": 15165,
+        "eventClass": "Match Result",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.94 / 1.86",
+        "events": 10
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "baseball",
+    "sampled": 4,
+    "markets": [
+      {
+        "eventClassId": 83,
+        "eventClass": "Money Line",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.40 / 2.80",
+        "events": 4
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "basketball",
+    "sampled": 25,
+    "markets": [
+      {
+        "eventClassId": 176,
+        "eventClass": "Head to Head",
+        "shape": "2way",
+        "includesOverTime": true,
+        "period": "FT",
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 2,
+        "odds": "1.47 / 2.70",
+        "events": 15
+      },
+      {
+        "eventClassId": 18002,
+        "eventClass": "Moneyline",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.77 / 2.10",
+        "events": 10
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "boxing",
+    "sampled": 10,
+    "markets": [
+      {
+        "eventClassId": 25834,
+        "eventClass": "Fight Result",
+        "shape": "3way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.05 / 13.00 / 31.00",
+        "events": 10
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "cricket",
+    "sampled": 23,
+    "markets": [
+      {
+        "eventClassId": 210,
+        "eventClass": "Match Winner",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 2,
+        "odds": "1.95 / 1.85",
+        "events": 21
+      },
+      {
+        "eventClassId": 209,
+        "eventClass": "Match Winner (3 way)",
+        "shape": "3way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "2.30 / 3.20 / 3.10",
+        "events": 2
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "darts",
+    "sampled": 13,
+    "markets": [
+      {
+        "eventClassId": 239,
+        "eventClass": "Match Winner (2 way)",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.40 / 2.95",
+        "events": 13
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "e-sports",
+    "sampled": 6,
+    "markets": [
+      {
+        "eventClassId": 17698,
+        "eventClass": "Numbered Game Match Result",
+        "shape": "3way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 0,
+        "odds": "2.55 / 3.25 / 2.55",
+        "events": 6
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "ice-hockey",
+    "sampled": 1,
+    "markets": [
+      {
+        "eventClassId": 479,
+        "eventClass": "Money Line OF",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.68 / 2.10",
+        "events": 1
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "mma",
+    "sampled": 3,
+    "markets": [
+      {
+        "eventClassId": 2014,
+        "eventClass": "Fight Result",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "2.05 / 1.77",
+        "events": 3
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "rugby-league",
+    "sampled": 16,
+    "markets": [
+      {
+        "eventClassId": 26816,
+        "eventClass": "Match Result",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.60 / 2.35",
+        "events": 9
+      }
+    ],
+    "uncovered": [
+      {
+        "eventKey": "3027844",
+        "eventName": "Wakefield Trinity Wildcats v Leeds Rhinos",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027210",
+        "eventName": "Catalans Dragons v Castleford Tigers",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027841",
+        "eventName": "London Broncos v Wigan Warriors",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027850",
+        "eventName": "Bradford Bulls v Hull FC",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027847",
+        "eventName": "Leigh Leopards v Toulouse Olympique",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027846",
+        "eventName": "Warrington Wolves v Hull Kingston Rovers",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      },
+      {
+        "eventKey": "3027845",
+        "eventName": "York RFLC v St Helens",
+        "competition": "Super League",
+        "marketNames": [
+          "Line"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "rugby-union",
+    "sampled": 25,
+    "markets": [
+      {
+        "eventClassId": 804,
+        "eventClass": "Head to Head",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Game Lines",
+        "foundIn": [
+          "specialFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.01 / 12.00",
+        "events": 18
+      }
+    ],
+    "uncovered": [
+      {
+        "eventKey": "3066521",
+        "eventName": "Funabashi Tokyo Bay Spears v Urayasu D-Rocks",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066638",
+        "eventName": "Saitama Wild Knights v Toyota Verblitz",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066744",
+        "eventName": "Tokyo Sungoliath v Kobe Steelers",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066397",
+        "eventName": "Sagamihara Dynaboars v Brave Lupus Tokyo",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066631",
+        "eventName": "Shizuoka Blue Revs v Black Rams Tokyo",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066633",
+        "eventName": "Mie HEAT v Yokohama Eagles",
+        "competition": "Japan League One",
+        "marketNames": [
+          "Match Handicap"
+        ]
+      },
+      {
+        "eventKey": "3066328",
+        "eventName": "Swansea v Aberavon",
+        "competition": "Wales SRC Trophy",
+        "marketNames": []
+      }
+    ]
+  },
+  {
+    "sport": "soccer",
+    "sampled": 231,
+    "markets": [
+      {
+        "eventClassId": 358,
+        "eventClass": "Match Result",
+        "shape": "3way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "2.25 / 3.30 / 3.30",
+        "events": 231
+      }
+    ],
+    "uncovered": []
+  },
+  {
+    "sport": "table-tennis",
+    "sampled": 12,
+    "markets": [],
+    "uncovered": [
+      {
+        "eventKey": "3065023",
+        "eventName": "Andrle, Tomas v Bartunek, Radek",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064982",
+        "eventName": "Strnad, Jaroslav (1964) v Sulava, Lubor",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3065572",
+        "eventName": "Stefek, Martin v Didi, Julius",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064952",
+        "eventName": "Picek, Petr v Kucirek, Ondrej",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3065021",
+        "eventName": "Novak, Martin v Pleskot, Jan",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3065025",
+        "eventName": "Trinta, Mihail v Dolezal, Vaclav",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064998",
+        "eventName": "Strnad, Jaroslav (1964) v Berdych, Pavel",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3065568",
+        "eventName": "Andrle, Tomas v Chvatal, Tomas",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3065573",
+        "eventName": "Stefek, Martin v Havel, Ladislav",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064943",
+        "eventName": "Dolezal, Vaclav v Didi, Julius",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064991",
+        "eventName": "Pleskot, Jan v Sulava, Lubor",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      },
+      {
+        "eventKey": "3064974",
+        "eventName": "Kucirek, Ondrej v Bartunek, Radek",
+        "competition": "Czech Liga Pro",
+        "marketNames": [
+          "Match Winner"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "tennis",
+    "sampled": 57,
+    "markets": [
+      {
+        "eventClassId": 630,
+        "eventClass": "Match Result",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 1,
+        "odds": "1.29 / 3.50",
+        "events": 43
+      }
+    ],
+    "uncovered": [
+      {
+        "eventKey": "3066699",
+        "eventName": "Kamilla Bartone / Victoria Milovanova v Gloria Reusch / Ella Seidel",
+        "competition": "ITF W35 Pune",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066845",
+        "eventName": "Shrivalli Rashmikaa Bhamidipaty / Vaidehi Chaudhari v Elina Nepliy / Sevil Yuldasheva",
+        "competition": "ITF W35 Pune",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3065165",
+        "eventName": "Michika Ozeki / Maiko Uchijima v Reina Goto / Hiroko Kuwata",
+        "competition": "ITF W35 Pune",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066846",
+        "eventName": "Dalila Jakupovic / Ekaterina Yashina v Alyssa Reguer / Franziska Sziedat",
+        "competition": "ITF W35 Pune",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3065034",
+        "eventName": "CHIN KUAN LAI / Daniil Sarksian v Shaheed Alam / Anthony Susanto",
+        "competition": "ITF M15 Bali",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3065171",
+        "eventName": "Hao Sheng Koay / Pawit Sornlaksup v Arjun Mehrotra / Mikal Statham",
+        "competition": "ITF M15 Bali",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066686",
+        "eventName": "Abraham Asaba / Denis Vishenchuk Vishenko v Ryuki Matsuda / Ryotaro Taguchi",
+        "competition": "ITF M15 Bali",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066346",
+        "eventName": "Yiru Chen / Ke Ren v Anna Brunet-Brady / Delia Gaillard",
+        "competition": "ITF W15 Monastir Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066780",
+        "eventName": "Xing Dao Chen / Minghui Zhang v Omar Knani / Amir Omarkhanov",
+        "competition": "ITF W15 Monastir Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066860",
+        "eventName": "Cagan Tufekci / Aril Kayra Tuna v Alexander Gschiel / Aleksandrs Sotikovs",
+        "competition": "ITF M15 Antalya Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066862",
+        "eventName": "Andreea Prisacariu / Beatris Spasova v Mariam Karadzhaeva / Klara Vaja",
+        "competition": "ITF M15 Antalya Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066863",
+        "eventName": "Ekaterina Agureeva / Ustiniya Lekomtseva v Minel Naz Kaynak / Hana Shabanpour",
+        "competition": "ITF M15 Antalya Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3065771",
+        "eventName": "Anna Kartseva / Anna Zyryanova v Duru Soke / Doga Turkmen",
+        "competition": "ITF M15 Antalya Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      },
+      {
+        "eventKey": "3066800",
+        "eventName": "Nehir Dogan / Eda Numanoglu v Laura Boehner / Ilay Yoruk",
+        "competition": "ITF M15 Antalya Doubles",
+        "marketNames": [
+          "Match Result"
+        ]
+      }
+    ]
+  },
+  {
+    "sport": "volleyball",
+    "sampled": 5,
+    "markets": [
+      {
+        "eventClassId": 873,
+        "eventClass": "Match Winner",
+        "shape": "2way",
+        "includesOverTime": false,
+        "period": null,
+        "groupName": "Featured Markets",
+        "foundIn": [
+          "fixedOddsMarkets",
+          "featuredInPlayFixedOddsMarkets"
+        ],
+        "order": 0,
+        "odds": "1.87 / 1.87",
+        "events": 5
+      }
+    ],
+    "uncovered": []
+  }
+]
